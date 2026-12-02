@@ -246,6 +246,7 @@ export default defineConfig({
           { text: '일정 관리하기', link: '/howto/calendar' },
           { text: '부동산이지 앱 설치하고 쓰기', link: '/howto/app' },
           { text: '통화 녹음을 AI로 요약하기', link: '/howto/call-summary' },
+          { text: '단지 소유자에게 DM 보내기', link: '/howto/dm-send' },
           { text: '직원 등록하고 배분비율 정하기', link: '/howto/staff' },
           { text: '매출 관리하기', link: '/howto/sales' },
           { text: '등기 열람 포인트 충전하기', link: '/howto/points' }
