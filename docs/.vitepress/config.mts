@@ -113,6 +113,11 @@ export default defineConfig({
   cleanUrls: true,
   ignoreDeadLinks: true,
 
+  // DM 발송 문서는 개발팀 수정이 끝날 때까지 사이트에 올리지 않습니다 (2026-12-07 대표님 결정).
+  // 올릴 때: 이 줄을 지우고, 아래 sidebar 의 DM 줄과 reference/plan.md 의 DM tip 주석을 풉니다.
+  // 그림은 hold/dm-send-images/ 에 옮겨 두었습니다. 올릴 때 docs/public/images/ 로 되돌립니다 (최종 화면으로 다시 찍을 예정).
+  srcExclude: ['howto/dm-send.md'],
+
   // 구글 검색에 사이트맵을 알려줍니다. /sitemap.xml 로 만들어집니다.
   sitemap: { hostname: 'https://guide.bdseasy.com' },
 
@@ -246,7 +251,7 @@ export default defineConfig({
           { text: '일정 관리하기', link: '/howto/calendar' },
           { text: '부동산이지 앱 설치하고 쓰기', link: '/howto/app' },
           { text: '통화 녹음을 AI로 요약하기', link: '/howto/call-summary' },
-          { text: '단지 소유자에게 DM 보내기', link: '/howto/dm-send' },
+          // { text: '단지 소유자에게 DM 보내기', link: '/howto/dm-send' },  // 배포 보류 중 — 위 srcExclude 참고
           { text: '직원 등록하고 배분비율 정하기', link: '/howto/staff' },
           { text: '매출 관리하기', link: '/howto/sales' },
           { text: '등기 열람 포인트 충전하기', link: '/howto/points' }
