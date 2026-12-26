@@ -185,7 +185,7 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: SITE_NAME }],
 
     // ── 글꼴 ──────────────────────────────────────────────
-    //  본문은 Pretendard(한글 화면용), 제목·경로는 IBM Plex.
+    //  본문·제목은 Pretendard(한글 화면용), 경로 표기는 IBM Plex Mono.
     //  아래 세 줄을 지우면 글꼴이 시스템 기본으로 돌아갑니다.
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -195,7 +195,7 @@ export default defineConfig({
     }],
     ['link', {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap'
+      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap'
     }],
 
     // ── 방문 통계 (Cloudflare Web Analytics) ────────────────
