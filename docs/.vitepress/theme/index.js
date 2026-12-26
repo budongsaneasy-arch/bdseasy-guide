@@ -65,13 +65,25 @@ function HomeUpdated() {
 
   const when = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'
 
+  const version = theme.value.ezVersion
+
   return h('div', { class: 'ez-home-updated' }, [
     h('span', { class: 'ez-home-updated__label' }, '이 가이드는 제품이 바뀔 때마다 고칩니다'),
     h('span', { class: 'ez-home-updated__date' }, [
+      version ? '가이드 ' + version + '판 · ' : '',
       '마지막 수정 ',
       h('time', { datetime: d.toISOString() }, when)
     ])
   ])
+}
+
+// 상단 제목 옆의 버전(사이트에 올린 날짜). 모든 화면에 보입니다.
+// 날짜는 config.mts 가 배포 태그에서 읽어 옵니다.
+function NavVersion() {
+  const { theme } = useData()
+  const version = theme.value.ezVersion
+  if (!version) return null
+  return h('span', { class: 'ez-version', title: '가이드 버전 — 사이트에 마지막으로 올린 날짜입니다' }, version)
 }
 
 // ────────────────────────────────────────────────────────────
@@ -155,7 +167,8 @@ export default {
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'layout-bottom': () => h(HomeUpdated)
+      'layout-bottom': () => h(HomeUpdated),
+      'nav-bar-title-after': () => h(NavVersion)
     })
   },
   setup() {

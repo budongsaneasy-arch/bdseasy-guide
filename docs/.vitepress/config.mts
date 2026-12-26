@@ -28,6 +28,32 @@ const lastDocChange = (() => {
   }
 })()
 
+// 가이드 버전 — 사이트에 올린(배포한) 날짜입니다. 예: 2026.12.24
+// 배포할 때 붙이는 태그(deploy-20261224-1)에서 날짜만 읽습니다.
+// 대표님이 직접 적으실 일은 없습니다. 배포하면 따라 바뀝니다.
+//
+// ※ 위의 "마지막 수정일"과는 다른 날짜입니다. 그쪽은 글을 고친 날, 이쪽은 사이트에 올린 날.
+// ※ 같은 날 여러 번 배포해도 표시는 날짜까지만 합니다.
+const guideVersion = (() => {
+  const fromTag = (tag: string | undefined) => {
+    const m = /^deploy-(\d{4})(\d{2})(\d{2})-\d+$/.exec((tag || '').trim())
+    return m ? `${m[1]}.${m[2]}.${m[3]}` : null
+  }
+  // 배포 중에는 지금 올리는 태그 이름이 그대로 넘어옵니다
+  const deploying = fromTag(process.env.GITHUB_REF_NAME)
+  if (deploying) return deploying
+  // 내 컴퓨터에서 볼 때는 마지막으로 배포한 태그를 씁니다
+  try {
+    return fromTag(execFileSync(
+      'git',
+      ['describe', '--tags', '--abbrev=0', '--match', 'deploy-*'],
+      { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ))
+  } catch {
+    return null
+  }
+})()
+
 // ─────────────────────────────────────────────────────────────
 //  ★ 대표님이 손대실 곳은 딱 두 군데입니다 ★
 //
@@ -198,6 +224,9 @@ export default defineConfig({
 
     // 첫 화면 맨 아래에 찍힙니다 (문서 페이지의 "최종 수정일"과 같은 출처)
     ezLastDocChange: lastDocChange,
+
+    // 상단 제목 옆과 첫 화면 맨 아래에 찍힙니다 (배포 태그의 날짜)
+    ezVersion: guideVersion,
 
     nav: [
       { text: '시작하기', link: '/start/first-contract' },

@@ -191,6 +191,19 @@ body {
   background: var(--ez-brand);
 }
 
+/* 제목 옆 버전 — 작고 흐리게. 숫자 폭을 맞춰 날짜가 바뀌어도 자리가 흔들리지 않습니다 */
+.ez-version {
+  margin-left: 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ez-ink-mute);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 좁은 휴대폰에서는 검색 버튼과 겹칩니다. 거기서는 첫 화면 맨 아래에만 보입니다 */
+@media (max-width: 479px) { .ez-version { display: none; } }
+
 .VPNavBarMenuLink {
   font-size: 13.8px !important;
   font-weight: 500 !important;
