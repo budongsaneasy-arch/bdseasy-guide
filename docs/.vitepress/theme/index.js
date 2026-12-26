@@ -5,6 +5,7 @@ import { useRoute, useData } from 'vitepress'
 import { h, onMounted, watch, nextTick } from 'vue'
 import { GA4_ID, NAVER_ANALYTICS_ID } from '../analytics.js'
 import './custom.css'
+import './home.css'   // 첫 화면 전용 — custom.css 뒤에 와야 합니다
 
 // ─────────────────────────────────────────────────────────────
 //  단계 번호를 눈에 보이게 만듭니다.

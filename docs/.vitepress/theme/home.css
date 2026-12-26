@@ -1,0 +1,229 @@
+/* ─────────────────────────────────────────────────────────────
+   첫 화면 — 큰 글씨 · 둥근 타일 · 줄 목록  (2026.12.26)
+   첫 화면(layout: home)에만 걸립니다. 문서 화면은 custom.css 가 맡습니다.
+   custom.css 의 [11] 위에 덮어쓰는 파일이라 !important 가 많습니다.
+
+   원칙: 큰 글씨 · 넉넉한 여백 · 한 화면에 초점 하나 · 또렷한 대비
+   본문 17px, 가장 작은 글씨도 14px 아래로 내려가지 않습니다.
+   ★ 색을 바꾸시려면 바로 아래 --ap-… 값만 고치세요 (밝은 화면 / 어두운 화면)
+   ───────────────────────────────────────────────────────────── */
+
+.VPContent.is-home,
+.VPNavBar.home {
+  --ap-bg: #fff;
+  --ap-ink: #1d1d1f;
+  --ap-lead: #424245;     /* 큰 제목 아래 한 줄 설명 */
+  --ap-soft: #6e6e73;     /* 큰 제목 둘째 줄 */
+  --ap-sub: #55565b;      /* 타일 설명 — 회색 바탕 위에서도 대비 6:1 이상 */
+  --ap-tile: #f5f5f7;
+  --ap-tile-hover: #ebebef;
+  --ap-line: #d2d2d7;
+  --ap-on-brand: #fff;    /* 파란 타일 위의 글씨 */
+}
+.dark .VPContent.is-home,
+.dark .VPNavBar.home {
+  --ap-bg: var(--ez-ground);
+  --ap-ink: #f5f5f7;
+  --ap-lead: #d0d3d9;
+  --ap-soft: #8e929a;
+  --ap-sub: #b3b7bf;
+  --ap-tile: #191d24;
+  --ap-tile-hover: #222732;
+  --ap-line: #38414d;
+  --ap-on-brand: #0d1014;
+}
+.VPContent.is-home { background: var(--ap-bg); }
+/* 한글은 낱말 중간에서 끊기지 않게 — 「됩 / 니다」처럼 갈라지는 것을 막습니다 */
+.VPHome { word-break: keep-all; }
+
+/* 상단 메뉴 — 진하게 */
+.VPNavBar.home .VPNavBarMenuLink { color: var(--ap-ink) !important; }
+.VPNavBar.home .VPNavBarMenuLink:hover { color: var(--ez-brand) !important; }
+
+/* ── 큰 제목: 가운데, 아주 크게 ── */
+.VPHome .VPHero { padding-top: 128px !important; padding-bottom: 12px !important; }
+.VPHome .VPHero .container { align-items: center; text-align: center; }
+.VPHome .VPHero .container::before {
+  font-family: var(--vp-font-family-base);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  border: 0;
+  padding: 0;
+  margin-bottom: 14px;
+  max-width: none;
+}
+.VPHome .VPHero .main { width: 100%; max-width: 980px; }
+.VPHome .VPHero .name,
+.VPHome .VPHero .text {
+  font-family: var(--vp-font-family-base);
+  font-size: 76px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.045em;
+  margin-inline: auto;
+}
+.VPHome .VPHero .name { color: var(--ap-ink) !important; }
+.VPHome .VPHero .text { color: var(--ap-soft) !important; }
+.VPHome .VPHero .tagline {
+  font-size: 24px !important;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: var(--ap-lead) !important;
+  max-width: 30em;
+  margin: 26px auto 0 !important;
+}
+.VPHome .VPHero .actions { justify-content: center; align-items: center; gap: 6px; margin-top: 34px !important; }
+
+.VPHome .VPButton {
+  font-family: var(--vp-font-family-base);
+  font-size: 17px !important;
+  line-height: 50px !important;
+  letter-spacing: -.02em;
+}
+.VPHome .VPButton.brand { border-radius: 980px !important; padding: 0 30px !important; }
+/* 둘째 버튼은 상자 대신 글자 링크로 — 첫 버튼 하나만 눈에 들어오게 */
+.VPHome .VPButton.alt {
+  border-color: transparent !important;
+  color: var(--ez-brand) !important;
+  padding: 0 14px !important;
+}
+.VPHome .VPButton.alt::after { content: " ›"; }
+.VPHome .VPButton.alt:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── 바로가기: 선으로 나눈 칸 대신, 떨어진 둥근 타일 ── */
+.VPHome .VPFeatures { padding-top: 64px !important; }
+.VPHome .VPFeatures .items { margin: -8px !important; }
+.VPHome .VPFeatures .item { padding: 8px !important; }
+.VPHome .VPFeature {
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--ap-tile) !important;
+  padding: 34px 32px 76px !important;
+  margin: 0;
+  min-height: 228px;
+  transition: background .16s ease;
+}
+.VPHome .VPFeature .box { padding: 0; }
+.VPHome .VPFeature:hover { background: var(--ap-tile-hover) !important; }
+.VPHome .VPFeature .title {
+  font-family: var(--vp-font-family-base);
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.035em;
+  line-height: 1.28;
+  color: var(--ap-ink) !important;
+}
+.VPHome .VPFeature .details {
+  font-size: 17px !important;
+  line-height: 1.52;
+  color: var(--ap-sub) !important;
+  margin-top: 10px !important;
+}
+/* 누를 수 있다는 표시 — 항상 보이는 동그란 화살표 */
+.VPHome .VPFeature::after {
+  content: "→";
+  top: auto; right: 24px; bottom: 24px;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--ap-ink);
+  color: var(--ap-bg);
+  font-size: 16px;
+  opacity: 1;
+  transform: none;
+}
+/* 첫 칸 = 여기서 시작. 한 장만 색을 채워 눈이 머물 곳을 만듭니다 */
+.VPHome .VPFeatures .item:first-child .VPFeature { background: var(--ez-brand) !important; }
+.VPHome .VPFeatures .item:first-child .VPFeature:hover { background: var(--ez-brand-deep) !important; }
+.VPHome .VPFeatures .item:first-child .VPFeature .title { color: var(--ap-on-brand) !important; }
+.VPHome .VPFeatures .item:first-child .VPFeature .details { color: var(--ap-on-brand) !important; opacity: .9; }
+.VPHome .VPFeatures .item:first-child .VPFeature::after { background: var(--ap-on-brand); color: var(--ez-brand); }
+
+/* ── 본문 ── */
+.VPHome .vp-doc { margin-top: 8px; }
+.VPHome .vp-doc p,
+.VPHome .vp-doc li { font-size: 17px; line-height: 1.68; }
+.VPHome .vp-doc h2 {
+  font-family: var(--vp-font-family-base);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  border-top: 0;
+  margin: 96px 0 22px;
+  padding-top: 0;
+}
+.VPHome .vp-doc h2::before { display: none; }
+
+/* 접는 상자 → 줄 목록. 상자 다섯 개 대신 선 하나씩 */
+.VPHome .vp-doc .custom-block.details {
+  border: 0;
+  border-bottom: 1px solid var(--ap-line);
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+}
+.VPHome .vp-doc h2 + .custom-block.details { border-top: 1px solid var(--ap-line); }
+.VPHome .vp-doc .custom-block.details > summary {
+  position: relative;
+  font-family: var(--vp-font-family-base);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.45;
+  padding: 22px 48px 22px 0;
+}
+.VPHome .vp-doc .custom-block.details > summary:hover { background: transparent; color: var(--ez-brand); }
+.VPHome .vp-doc .custom-block.details > summary::before {
+  position: absolute;
+  right: 4px; top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--ap-ink);
+}
+.VPHome .vp-doc .custom-block.details[open] > summary { border-bottom: 0; }
+.VPHome .vp-doc .custom-block.details > *:not(summary) { padding-left: 0; padding-right: 0; }
+.VPHome .vp-doc .custom-block.details > *:not(summary):first-of-type { padding-top: 0; }
+.VPHome .vp-doc .custom-block.details > *:not(summary):last-child { padding-bottom: 26px; }
+.VPHome .vp-doc .custom-block.details > table { width: 100%; margin-left: 0; margin-right: 0; }
+/* 번호·점 목록은 번호가 왼쪽 선 밖으로 나가지 않게 */
+.VPHome .vp-doc .custom-block.details > ol,
+.VPHome .vp-doc .custom-block.details > ul { padding-left: 1.25em; }
+
+/* 표 */
+.VPHome .vp-doc table { font-size: 17px; }
+.VPHome .vp-doc th { font-family: var(--vp-font-family-base); font-size: 14px; padding: 10px 14px 10px 0; }
+.VPHome .vp-doc td { font-size: 17px; padding: 16px 14px 16px 0; }
+
+/* 오른쪽 칸 — 둥근 회색 타일 두 장 */
+.VPHome .ez-home-start,
+.VPHome .ez-home-help {
+  background: var(--ap-tile);
+  border-radius: 24px;
+  padding: 30px 30px 26px;
+  margin-top: 56px;
+}
+.VPHome .ez-home-start h2,
+.VPHome .ez-home-help h2 { font-size: 24px; margin: 0 0 14px; }
+.VPHome .ez-home-start p:last-child { margin-bottom: 0; }
+.VPHome .ez-home-help ul { list-style: none; padding-left: 0; margin: 0; }
+.VPHome .ez-home-help li { margin: 10px 0; }
+.VPHome .ez-home-help li strong { font-size: 20px; letter-spacing: -.01em; }
+@media (min-width: 960px) {
+  .VPHome .ez-home-access, .VPHome .ez-home-faq { padding-right: 72px; }
+  .VPHome .ez-home-start { margin-top: 96px; }
+  .VPHome .ez-home-help { margin-top: 16px; top: calc(var(--vp-nav-height) + 16px); }
+}
+
+/* 좁은 화면 */
+@media (max-width: 768px) {
+  .VPHome .VPHero { padding-top: 104px !important; }
+  .VPHome .VPHero .name, .VPHome .VPHero .text { font-size: 46px !important; }
+  .VPHome .VPHero .tagline { font-size: 19px !important; }
+  .VPHome .VPFeature { min-height: 0; padding: 28px 26px 72px !important; }
+  .VPHome .VPFeature .title { font-size: 22px !important; }
+  .VPHome .vp-doc h2 { font-size: 26px; margin-top: 64px; }
+}

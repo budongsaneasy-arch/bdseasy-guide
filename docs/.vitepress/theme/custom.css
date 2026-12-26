@@ -176,7 +176,7 @@ body {
 .VPNavBarTitle .title {
   font-family: var(--ez-font-display);
   font-weight: 600;
-  font-size: 15.5px;
+  font-size: 16px;
   letter-spacing: -.018em;
   color: var(--ez-ink);
   border-bottom: none !important;
@@ -194,7 +194,7 @@ body {
 /* 제목 옆 버전 — 작고 흐리게. 숫자 폭을 맞춰 날짜가 바뀌어도 자리가 흔들리지 않습니다 */
 .ez-version {
   margin-left: 9px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--ez-ink-mute);
@@ -205,7 +205,7 @@ body {
 @media (max-width: 479px) { .ez-version { display: none; } }
 
 .VPNavBarMenuLink {
-  font-size: 13.8px !important;
+  font-size: 15px !important;
   font-weight: 500 !important;
   letter-spacing: -.01em;
   color: var(--ez-ink-mid) !important;
@@ -226,7 +226,7 @@ body {
 
 .VPSidebarItem.level-0 > .item > .text {
   font-family: var(--ez-font-display);
-  font-size: 11.5px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: .085em;
   text-transform: uppercase;
@@ -241,7 +241,7 @@ body {
 
 .VPSidebarItem.level-1 .link .text,
 .VPSidebarItem.level-2 .link .text {
-  font-size: 13.9px !important;
+  font-size: 15px !important;
   line-height: 1.55;
   color: var(--ez-ink-mid) !important;
   transition: color .12s ease;
@@ -276,7 +276,7 @@ body {
 .VPDoc { padding-top: 34px !important; }
 
 .vp-doc {
-  font-size: 16.2px;
+  font-size: 17px;
   line-height: 1.82;
   letter-spacing: -.004em;
 }
@@ -292,7 +292,7 @@ body {
 /* 문서 제목 */
 .vp-doc h1 {
   font-family: var(--ez-font-display);
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.32;
   letter-spacing: -.032em;
@@ -306,7 +306,7 @@ body {
 .vp-doc h2 {
   position: relative;
   font-family: var(--ez-font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.42;
   letter-spacing: -.024em;
@@ -355,7 +355,7 @@ body {
 
 .vp-doc h3 {
   font-family: var(--ez-font-display);
-  font-size: 17.5px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -.018em;
   color: var(--ez-ink);
@@ -400,7 +400,7 @@ body {
   border-radius: 0;
   padding: 17px 20px 16px;
   margin: 26px 0 40px;
-  font-size: 14.6px;
+  font-size: 15.5px;
   line-height: 1.7;
   color: var(--ez-ink-mid);
 }
@@ -408,7 +408,7 @@ body {
   content: "이 문서";
   display: block;
   font-family: var(--ez-font-display);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .1em;
   color: var(--ez-ink-mute);
@@ -424,7 +424,7 @@ body {
   padding: 2px 0 2px 18px;
   margin: 20px 0;
   color: var(--ez-ink-mid);
-  font-size: 15.2px;
+  font-size: 16px;
 }
 
 
@@ -439,7 +439,7 @@ body {
   border-left-width: 2px;
   padding: 16px 20px 15px;
   margin: 26px 0;
-  font-size: 15.1px;
+  font-size: 16px;
   line-height: 1.75;
 }
 .vp-doc .custom-block p { margin: 9px 0; }
@@ -447,7 +447,7 @@ body {
 .vp-doc .custom-block p:last-child { margin-bottom: 0; }
 .vp-doc .custom-block .custom-block-title {
   font-family: var(--ez-font-display);
-  font-size: 13.4px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -.012em;
   margin-bottom: 9px;
@@ -455,7 +455,7 @@ body {
 }
 /* 상자 종류를 글자로도 알려줍니다 — 색만으로 구분하면 못 보는 분이 계십니다 */
 .vp-doc .custom-block .custom-block-title::before {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .09em;
   padding: 2px 6px;
@@ -502,7 +502,7 @@ body {
 }
 .vp-doc .custom-block.details > summary {
   font-family: var(--ez-font-display);
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--ez-ink);
   padding: 14px 20px;
@@ -540,13 +540,13 @@ body {
   width: 100%;
   border-collapse: collapse;
   margin: 26px 0;
-  font-size: 14.9px;
+  font-size: 16px;
   border: 0;
 }
 .vp-doc tr { border: 0; background: transparent !important; }
 .vp-doc th {
   font-family: var(--ez-font-display);
-  font-size: 12.4px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: .01em;
   text-align: left;
@@ -596,7 +596,7 @@ body {
 
 .vp-doc :not(pre) > code {
   font-family: var(--vp-font-family-mono);
-  font-size: 13.4px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--ez-ink);
   background: var(--ez-surface-sub);
@@ -613,11 +613,14 @@ body {
   margin: 24px 0;
 }
 .vp-doc div[class*='language-'] pre { padding: 18px 20px; }
-.vp-doc div[class*='language-'] code { font-size: 13.2px; line-height: 1.7; }
+.vp-doc div[class*='language-'] code { font-size: 14px; line-height: 1.7; }
 
 
 /* ─────────────────────────────────────────────────────────────
    [11] 첫 화면 — 가운데 정렬 커다란 그라데이션 대신 왼쪽 정렬 편집형
+   ★ 2026.12.26부터 첫 화면의 모양(가운데 큰 제목 · 둥근 타일 · 줄 목록)은
+     같은 폴더의 home.css 가 이 위에 덮어씁니다. 첫 화면을 고치실 때는 home.css 를 보세요.
+     여기 남은 것은 격자(폭 · 좌우 여백 · 2칸+1칸)와 기본값입니다.
    ───────────────────────────────────────────────────────────── */
 
 .VPHome { padding-bottom: 72px; }
@@ -810,14 +813,14 @@ body {
 .pager-link:hover { border-color: var(--ez-brand) !important; background: var(--ez-brand-wash) !important; }
 .pager-link .desc {
   font-family: var(--ez-font-display);
-  font-size: 10.6px !important;
+  font-size: 12.5px !important;
   font-weight: 600;
   letter-spacing: .1em;
   color: var(--ez-ink-mute) !important;
 }
 .pager-link .title {
   font-family: var(--ez-font-display);
-  font-size: 15px !important;
+  font-size: 16.5px !important;
   font-weight: 600 !important;
   letter-spacing: -.018em;
   color: var(--ez-ink) !important;
@@ -826,14 +829,14 @@ body {
 
 .VPDocAsideOutline .outline-title {
   font-family: var(--ez-font-display);
-  font-size: 10.8px !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ez-ink-mute) !important;
 }
 .VPDocAsideOutline .outline-link {
-  font-size: 13.2px !important;
+  font-size: 14.5px !important;
   line-height: 1.6;
   color: var(--ez-ink-mid) !important;
   padding: 5px 0 !important;
@@ -843,7 +846,7 @@ body {
 .VPDocAside .outline-marker { background: var(--ez-brand) !important; width: 2px !important; }
 
 .VPLastUpdated, .VPDocFooterLastUpdated {
-  font-size: 12.8px !important;
+  font-size: 14px !important;
   color: var(--ez-ink-mute) !important;
 }
 
@@ -861,10 +864,10 @@ body {
    ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-  .vp-doc { font-size: 15.8px; }
-  .vp-doc h1 { font-size: 27px; }
-  .vp-doc h2 { font-size: 19.5px; margin-top: 46px; padding-top: 22px; }
-  .vp-doc h3 { font-size: 16.4px; }
+  .vp-doc { font-size: 16.5px; }
+  .vp-doc h1 { font-size: 28px; }
+  .vp-doc h2 { font-size: 21px; margin-top: 46px; padding-top: 22px; }
+  .vp-doc h3 { font-size: 17.5px; }
 
   .VPHero { padding-top: 88px !important; }
   .VPHero .name, .VPHero .text { font-size: 34px !important; }
@@ -879,7 +882,7 @@ body {
     height: auto !important;
     padding: 20px 20px 19px !important;
   }
-  .vp-doc table { font-size: 14.2px; }
+  .vp-doc table { font-size: 15px; }
 }
 
 /* 인쇄 — 중개사무소에서 출력해 두고 보는 경우가 있습니다 */
@@ -911,13 +914,13 @@ body {
 }
 
 .ez-home-updated__label {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 
 .ez-home-updated__date {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   font-weight: 500;
   color: var(--vp-c-text-1);
