@@ -607,6 +607,18 @@ body {
 
 .VPHome { padding-bottom: 72px; }
 
+/* 첫 화면의 모든 블록(상단 메뉴 · 큰 제목 · 바로가기 · 본문 · 마지막 수정일)은
+   같은 격자에 맞춥니다 — 폭은 최대 1152px, 좌우 여백은 화면 폭에 따라 24 · 48 · 64px.
+   ★ 폭을 바꾸시려면 --ez-home-max 한 곳만 고치세요 */
+:root { --ez-home-max: 1152px; --ez-home-pad: 24px; }
+@media (min-width: 640px) { :root { --ez-home-pad: 48px; } }
+@media (min-width: 960px) { :root { --ez-home-pad: 64px; } }
+
+@media (min-width: 640px) {
+  .VPNavBar.home .wrapper { padding: 0 var(--ez-home-pad); }
+  .VPNavBar.home .container { max-width: var(--ez-home-max); }
+}
+
 /* 위쪽 여백은 고정 상단바(62px)보다 넉넉해야 라벨이 가리지 않습니다 */
 .VPHero { padding-top: 96px !important; padding-bottom: 20px !important; }
 .VPHero .container { flex-direction: column; text-align: left; }
@@ -626,6 +638,9 @@ body {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--ez-rule);
   max-width: 780px;
+}
+@media (min-width: 960px) {
+  .VPHero .container::before { max-width: calc(100% * 2 / 3); }
 }
 
 .VPHero .name {
@@ -687,7 +702,7 @@ body {
 
 /* 바로가기 묶음 — 떠 있는 카드가 아니라 맞물린 격자 */
 .VPFeatures { padding-top: 34px !important; }
-.VPFeatures .container { max-width: var(--vp-layout-max-width); }
+.VPFeatures .container { max-width: var(--ez-home-max); }
 .VPFeatures .items { margin: 0 !important; }
 .VPFeatures .item { padding: 0 !important; }
 
@@ -733,10 +748,12 @@ body {
 }
 .VPFeature:hover::after { opacity: 1; transform: translateX(0); }
 
-/* 첫 화면 본문(features 아래 마크다운) */
-.VPHome .vp-doc { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+/* 첫 화면 본문(features 아래 마크다운) — 위의 바로가기와 왼쪽 선을 맞춥니다.
+   넓은 화면에서는 글줄이 너무 길어지지 않게 3칸 중 왼쪽 2칸만 씁니다 */
+.VPHome .vp-doc { max-width: none; margin: 0; padding: 0 var(--ez-home-pad); }
+.VPHome .vp-doc > div { max-width: var(--ez-home-max); margin: 0 auto; }
 @media (min-width: 960px) {
-  .VPHome .vp-doc { padding: 0 48px; }
+  .VPHome .vp-doc > div > * { max-width: calc(100% * 2 / 3); }
 }
 
 
@@ -844,13 +861,15 @@ body {
 .ez-home-updated {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
+  /* 첫 화면 격자와 같은 폭 · 같은 왼쪽 선 */
+  width: calc(100% - 2 * var(--ez-home-pad));
+  max-width: var(--ez-home-max);
   margin: 0 auto;
-  padding: 48px 24px 64px;
-  max-width: 1152px;
+  padding: 48px 0 64px;
   border-top: 1px solid var(--vp-c-divider);
-  text-align: center;
+  text-align: left;
 }
 
 .ez-home-updated__label {
